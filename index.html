@@ -154,15 +154,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 <style>/* Bảng tuần hoàn trên điện thoại: ô rộng hơn, chỉ giữ thông tin chính (chạm vào ô để xem đầy đủ) */
 @media (max-width:640px){
-#pt{grid-template-columns:30px repeat(18,56px);gap:4px}
-#pt .el{height:60px;padding:3px 4px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;line-height:1.1}
-#pt .el>:nth-child(3),#pt .el>.cfg,#pt .el>.ox{display:none!important}
+#pt{grid-template-columns:30px repeat(18,64px);gap:4px}
+#pt .el{height:60px;padding:3px 3px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;line-height:1.1}
+#pt .el>.cfg,#pt .el>.ox{display:none!important}
+#pt .el>:nth-child(3){font-size:9px!important;letter-spacing:-.2px}
+#pt .el>:nth-child(3)[style*="8px"]{font-size:8px!important}
 #pt .el .r:nth-child(2)>span{display:none}
 #pt .el .r:nth-child(1){font-size:9px}
 #pt .el .r:nth-child(1)>span:last-child{font-size:8px;opacity:.85}
 #pt .el .r b{font-size:22px;line-height:1}
-#pt .el .t{font-size:10px!important;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#pt .el .t{text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 }
+</style>
+<style>/* tên nguyên tố theo danh pháp IUPAC: ẩn tên Việt hóa trong ô */
+#pt .el>:nth-child(4){display:none!important}
 </style>
 </head><body>
 
@@ -511,7 +516,7 @@ function hdr(){let h=`<div style="grid-row:1;grid-column:1;font-size:8px;color:v
  return h+`<div class="hd" data-r="9" style="grid-row:10;grid-column:1"><b>6</b></div><div class="hd" data-r="10" style="grid-row:11;grid-column:1"><b>7</b></div>`}
 function drawPT(){const mode=$("#mode").value,q=$("#q").value.trim().toLowerCase(),cf=$("#cf").value;
  $("#pt").innerHTML=E.map(e=>{const hit=(!q||(e.s+e.n+e.ne+e.z).toLowerCase().includes(q))&&(!cf||e.c==cf);
- return`<button class="el ${hit?"":"dim"}" title="${e.n} – ${e.ne}" data-z="${e.z}" data-r="${e.row}" data-c="${e.col}" style="grid-row:${e.row+1};grid-column:${e.col+1};background:${bg(e,mode)}"><span class="r"><span>${e.z}</span><span>${e.m}</span></span><span class="r"><b>${e.s}</b><span>${e.en?e.en.toFixed(2).replace(".",","):"–"}</span></span><span class="t" style="font-size:${e.ne.length>11?8:9}px">${e.ne}</span><span class="t">${e.n}</span><span class="cfg">${gas(e)}</span><span class="ox">${oxs(e.z)}</span></button>`}).join("")+
+ return`<button class="el ${hit?"":"dim"}" title="${e.ne} (${e.n})" data-z="${e.z}" data-r="${e.row}" data-c="${e.col}" style="grid-row:${e.row+1};grid-column:${e.col+1};background:${bg(e,mode)}"><span class="r"><span>${e.z}</span><span>${e.m}</span></span><span class="r"><b>${e.s}</b><span>${e.en?e.en.toFixed(2).replace(".",","):"–"}</span></span><span class="t" style="font-size:${e.ne.length>11?8:9}px">${e.ne}</span><span class="t">${e.n}</span><span class="cfg">${gas(e)}</span><span class="ox">${oxs(e.z)}</span></button>`}).join("")+
  `<div style="grid-row:7;grid-column:4;font-size:10px;color:var(--mu);align-self:center;text-align:center">57–71</div><div style="grid-row:8;grid-column:4;font-size:10px;color:var(--mu);align-self:center;text-align:center">89–103</div>`+
  `<div id="kh"><div class="g"><div class="box" style="background:${bg(E[12],mode)}"></div><span class="l" style="grid-row:1">Số hiệu nguyên tử (Z)</span><div class="v sb" style="grid-row:1"><b>13</b><span>26,98</span></div><span class="p" style="grid-row:1">Nguyên tử khối trung bình</span><span class="l" style="grid-row:2">Kí hiệu hóa học</span><div class="v sb" style="grid-row:2;padding-left:58px"><span style="font-size:34px;font-weight:800">Al</span><span>1,61</span></div><span class="p" style="grid-row:2">Độ âm điện</span><span class="l" style="grid-row:3">Tên nguyên tố</span><div class="v" style="grid-row:3;font-size:14px">Aluminium</div><span class="l" style="grid-row:4">Cấu hình electron</span><div class="v" style="grid-row:4">[Ne]3s²3p¹</div><span class="l" style="grid-row:5">Số oxi hóa</span><div class="v" style="grid-row:5">+3</div></div><div class="ft">Aluminium (nhôm): <b>ô 13, chu kì 3, nhóm IIIA</b><br>Số proton = số electron = Z = 13; điện tích hạt nhân +13</div></div><div style="grid-row:9;height:10px;grid-column:1/20"></div>${hdr()}`;
  $("#lg").innerHTML=mode=="st"?`<span style="--c:hsl(25 70% 40%)">Rắn</span><span style="--c:hsl(200 75% 40%)">Lỏng</span><span style="--c:hsl(280 55% 45%)">Khí</span><span style="--c:#6b7090">Chưa rõ (dự đoán rắn)</span>`:mode=="c"?Object.values(CATS).map(c=>`<span style="--c:hsl(${c[1]} 60% 38%)">${c[0]}</span>`).join(""):mode=="m"?`<span style="--c:hsl(215 60% 40%)">Kim loại</span><span style="--c:hsl(95 50% 36%)">Á kim</span><span style="--c:hsl(20 70% 42%)">Phi kim</span><span style="--c:hsl(285 45% 40%)">Khí hiếm (trơ)</span>`:`<span style="--c:hsl(230 70% 38%)">Thấp</span><span style="--c:hsl(120 70% 38%)">Trung bình</span><span style="--c:hsl(20 70% 38%)">Cao</span><span style="--c:#6b7090">Chưa có dữ liệu</span>`}
@@ -528,8 +533,8 @@ function bohr(e){const sh=e.cf.sh;let g=`<circle cx="150" cy="150" r="${14+Math.
  for(let k=0;k<n;k++){const a=2*Math.PI*k/n;o+=`<circle cx="${150+r*Math.cos(a)}" cy="${150+r*Math.sin(a)}" r="4.5" fill="var(--ac2)"/>`}o+="</g>"});
  return`<svg viewBox="0 0 300 300" style="width:100%;max-width:300px">${o}${g}</svg>`}
 function show(z){const e=E[z-1],met=MET.has(e.c)?"Kim loại":e.c=="ml"?"Á kim":e.c=="ng"?"Khí hiếm (trơ)":"Phi kim";
- $("#mi").innerHTML=`<p class="big" style="color:hsl(${CATS[e.c][1]} 70% 60%)">${e.s}</p><h2 style="margin:4px 0">${e.n}</h2><div style="font-size:18px;color:var(--ac2);font-weight:600">${e.ne}</div><div style="color:var(--mu)">${CATS[e.c][0]}</div>
- <dl class="kv"><dt>Số hiệu (Z)</dt><dd>${e.z} = p = e</dd><dt>Số nơtron (≈)</dt><dd>${Math.round(e.m)-e.z}</dd><dt>Nguyên tử khối</dt><dd>${e.m}</dd><dt>Chu kì</dt><dd>${e.row>7?(e.row==9?6:7):e.row}</dd><dt>Nhóm</dt><dd>${e.row>7?"IIIB (họ f)":e.col}${e.row<8?" ("+grpA(e)+")":""}</dd><dt>Cấu hình e</dt><dd>${e.cf.txt}</dd><dt>Lớp electron</dt><dd>${e.cf.sh.join(", ")}</dd><dt>Độ âm điện</dt><dd>${e.en||"chưa có"}</dd><dt>Bán kính (pm)</dt><dd>${e.r||"chưa có"}</dd><dt>Tính chất</dt><dd>${met}</dd><dt>Tên tiếng Anh</dt><dd>${e.ne}</dd><dt>Trạng thái 25 °C</dt><dd>${{s:"Rắn",l:"Lỏng",g:"Khí"}[e.st]||"Chưa rõ (dự đoán rắn)"}</dd><dt>Nóng chảy</dt><dd>${tpv(e.mp)}</dd><dt>Sôi</dt><dd>${tpv(e.bp)}${e.z==33?" (thăng hoa)":""}</dd>
+ $("#mi").innerHTML=`<p class="big" style="color:hsl(${CATS[e.c][1]} 70% 60%)">${e.s}</p><h2 style="margin:4px 0">${e.ne}</h2><div style="font-size:15px;color:var(--mu)">Tên Việt hóa: ${e.n}</div><div style="color:var(--mu)">${CATS[e.c][0]}</div>
+ <dl class="kv"><dt>Số hiệu (Z)</dt><dd>${e.z} = p = e</dd><dt>Số nơtron (≈)</dt><dd>${Math.round(e.m)-e.z}</dd><dt>Nguyên tử khối</dt><dd>${e.m}</dd><dt>Chu kì</dt><dd>${e.row>7?(e.row==9?6:7):e.row}</dd><dt>Nhóm</dt><dd>${e.row>7?"IIIB (họ f)":e.col}${e.row<8?" ("+grpA(e)+")":""}</dd><dt>Cấu hình e</dt><dd>${e.cf.txt}</dd><dt>Lớp electron</dt><dd>${e.cf.sh.join(", ")}</dd><dt>Độ âm điện</dt><dd>${e.en||"chưa có"}</dd><dt>Bán kính (pm)</dt><dd>${e.r||"chưa có"}</dd><dt>Tính chất</dt><dd>${met}</dd><dt>Tên theo IUPAC</dt><dd>${e.ne}</dd><dt>Trạng thái 25 °C</dt><dd>${{s:"Rắn",l:"Lỏng",g:"Khí"}[e.st]||"Chưa rõ (dự đoán rắn)"}</dd><dt>Nóng chảy</dt><dd>${tpv(e.mp)}</dd><dt>Sôi</dt><dd>${tpv(e.bp)}${e.z==33?" (thăng hoa)":""}</dd>
  ${e.cf.sh.length&&e.row<8?`<dt>Số e lớp ngoài</dt><dd>${e.cf.sh[e.cf.sh.length-1]}</dd>`:""}</dl>`;
  $("#mb").innerHTML=`<div style="text-align:center"><b>Mô hình Bohr</b>${bohr(e)}<div style="font-size:12px;color:var(--mu)">Electron quay quanh hạt nhân theo từng lớp K, L, M…</div></div>`;$("#ov").classList.add("on")}
 function grpA(e){const c=e.col,R=["","I","II","III","IV","V","VI","VII","VIII"];return c<=2?R[c]+"A":c>=13?R[c-10]+"A":RM[c-1]}

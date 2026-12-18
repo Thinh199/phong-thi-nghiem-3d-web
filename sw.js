@@ -1,5 +1,5 @@
 // Đổi số VERSION mỗi lần cập nhật nội dung để máy xóa bộ nhớ cũ.
-const VERSION = 'ptn3d-1.0.3';
+const VERSION = 'ptn3d-1.0.4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
