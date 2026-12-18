@@ -152,6 +152,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (hover:none){.el:hover{transform:none;box-shadow:none}.el{transition:none}}
 .hhat-wm{will-change:auto}
 </style>
+<style>/* Bảng tuần hoàn trên điện thoại: ô rộng hơn, chỉ giữ thông tin chính (chạm vào ô để xem đầy đủ) */
+@media (max-width:640px){
+#pt{grid-template-columns:30px repeat(18,56px);gap:4px}
+#pt .el{height:60px;padding:3px 4px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;line-height:1.1}
+#pt .el>:nth-child(3),#pt .el>.cfg,#pt .el>.ox{display:none!important}
+#pt .el .r:nth-child(2)>span{display:none}
+#pt .el .r:nth-child(1){font-size:9px}
+#pt .el .r:nth-child(1)>span:last-child{font-size:8px;opacity:.85}
+#pt .el .r b{font-size:22px;line-height:1}
+#pt .el .t{font-size:10px!important;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+</style>
 </head><body>
 
 <header><h1>⚛ Phòng thí nghiệm Khoa học 3D <small style="font-size:12px;font-weight:400;-webkit-text-fill-color:var(--mu);color:var(--mu)">© Trần Đình Thịnh</small></h1><p>KHTN 6–9 và Hóa học 10–12</p></header>
@@ -508,7 +520,7 @@ $("#cf").innerHTML+=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[
 $("#q").onkeydown=e=>{if(e.key=="Enter"){const q=e.target.value.trim().toLowerCase(),f=E.find(x=>x.s.toLowerCase()==q||x.n.toLowerCase()==q||x.ne.toLowerCase()==q||x.z==q);if(f)show(f.z)}};
 $("#pt").onclick=e=>{const b=e.target.closest(".el");if(b)show(+b.dataset.z)};
 $("#pt").onmouseover=e=>{const b=e.target.closest(".el");$$(".hd").forEach(h=>h.classList.toggle("hl",!!b&&(h.dataset.c==b.dataset.c||h.dataset.r==b.dataset.r)))};$("#pt").onmouseleave=()=>$$(".hd").forEach(h=>h.classList.remove("hl"));
-function fit(){const p=$("#pt");if(!p.offsetParent)return;p.style.zoom=1;const nw=p.offsetWidth,r=p.getBoundingClientRect(),f=p.querySelector('[data-z="87"]'),nh=f?f.getBoundingClientRect().bottom-r.top:p.offsetHeight,aw=p.parentElement.clientWidth,ah=innerHeight-(r.top+scrollY)-8;p.style.zoom=Math.max(Math.min(aw/nw,1.6),.55)}
+function fit(){const p=$("#pt");if(!p.offsetParent)return;p.style.zoom=1;const nw=p.offsetWidth,r=p.getBoundingClientRect(),f=p.querySelector('[data-z="87"]'),nh=f?f.getBoundingClientRect().bottom-r.top:p.offsetHeight,aw=p.parentElement.clientWidth,ah=innerHeight-(r.top+scrollY)-8;p.style.zoom=Math.max(Math.min(aw/nw,1.6),innerWidth<=640?1:.55)}
 drawPT();fit();addEventListener("resize",fit);
 /* modal + Bohr */
 function bohr(e){const sh=e.cf.sh;let g=`<circle cx="150" cy="150" r="${14+Math.min(e.z,40)/8}" fill="hsl(${CATS[e.c][1]} 70% 50%)"/><text x="150" y="154" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${e.z}+</text>`;
